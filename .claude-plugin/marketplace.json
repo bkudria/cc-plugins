@@ -22,17 +22,17 @@
       ]
     },
     {
-      "name": "dialog-context-meter",
-      "description": "Shows the context-window meter while a question or permission dialog hides the status line.",
-      "homepage": "https://github.com/bkudria/cc-plugins/tree/main/plugins/dialog-context-meter",
+      "name": "dialog-status-line",
+      "description": "Shows your status line while a question or permission dialog hides it.",
+      "homepage": "https://github.com/bkudria/cc-plugins/tree/main/plugins/dialog-status-line",
       "keywords": [
-        "context",
         "status-line",
+        "context",
         "dialog",
         "mod",
         "ui"
       ],
-      "source": "./plugins/dialog-context-meter",
+      "source": "./plugins/dialog-status-line",
       "license": "MIT",
       "category": "ui"
     },
