@@ -22,6 +22,21 @@
       ]
     },
     {
+      "name": "dialog-context-meter",
+      "description": "Shows the context-window meter while a question or permission dialog hides the status line.",
+      "homepage": "https://github.com/bkudria/cc-plugins/tree/main/plugins/dialog-context-meter",
+      "keywords": [
+        "context",
+        "status-line",
+        "dialog",
+        "mod",
+        "ui"
+      ],
+      "source": "./plugins/dialog-context-meter",
+      "license": "MIT",
+      "category": "ui"
+    },
+    {
       "name": "projects",
       "description": "Audit a project's standards compliance or scaffold a new one, driven by declarative project.yaml profiles.",
       "license": "MIT",
