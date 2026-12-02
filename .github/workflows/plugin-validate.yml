@@ -51,14 +51,6 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           claude --version
 
-      - name: Debug hooks-module validation
-        continue-on-error: true
-        run: |
-          uname -a
-          env | grep -i -E '^(CLAUDE|ANTHROPIC|DISABLE|CI|GITHUB_ACTIONS|NODE)' | sed 's/=.*TOKEN.*/=<redacted>/' || true
-          claude --debug-file "$RUNNER_TEMP/validate-debug.log" plugin validate --strict plugins/dialog-context-meter/ || true
-          cat "$RUNNER_TEMP/validate-debug.log" || true
-
       - name: Validate marketplace
         run: claude plugin validate --strict .
 
