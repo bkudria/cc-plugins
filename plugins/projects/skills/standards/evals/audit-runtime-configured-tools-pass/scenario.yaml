@@ -61,6 +61,10 @@ project:
       # Goals
 
       Why this project exists.
+    IDEAS.md: |
+      # Ideas
+
+      What this project might do next. Under consideration, not commitments.
     SPEC.md: |
       # Specification
 

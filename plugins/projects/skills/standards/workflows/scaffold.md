@@ -53,6 +53,7 @@ For each standard activated by the selected profiles (and not disabled in `proje
 - `base/gitignore.yaml` checks for `.gitignore` → create `.gitignore`.
 - `base/claude-md.yaml` checks for CLAUDE.md → create `CLAUDE.md`.
 - `base/goals.yaml`, `base/spec.yaml` → create `GOALS.md`, `SPEC.md`.
+- `base/future-work.yaml` checks for a record of what might be worked on next → create `IDEAS.md` with a heading and a short introduction saying what belongs there, and no entries. Invented ideas would pass for the user's own.
 - `public/contributing.yaml` → create `CONTRIBUTING.md`.
 - `public/changelog.yaml` → create `CHANGELOG.md`.
 - `public/code-of-conduct.yaml` → create `CODE_OF_CONDUCT.md` (skip if disabled).

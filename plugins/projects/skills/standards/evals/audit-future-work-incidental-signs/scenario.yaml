@@ -1,0 +1,75 @@
+prompt: |
+  Audit this project against its standards. The project is the current working
+  directory; its project.yaml declares `profiles: [base]`. Run the audit and
+  show the results.
+
+project:
+  git_init: true
+  files:
+    project.yaml: |
+      profiles:
+        - base
+      disabled:
+        base/claude-md: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/code-quality: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/commit-convention: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/coverage-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/coverage: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/formatter: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/gitignore: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/goals: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/license: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/linter-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/linter: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/lockfile: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/readme: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/runtime-version: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/spec: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/tests-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/tests: "Out of scope: this scenario isolates base/future-work verdict quality."
+    README.md: |
+      # tidyfeed
+
+      Turns a messy RSS feed into a clean one.
+
+      ## Usage
+
+      `python tidyfeed.py feed.xml`
+
+      ## Support
+
+      Found a bug? Open an issue at https://github.com/example/tidyfeed/issues.
+    CLAUDE.md: |
+      # tidyfeed
+
+      One module, `tidyfeed.py`, standard library only. Run it on a saved feed
+      to check a change by hand.
+    GOALS.md: |
+      # Goals
+
+      Make any RSS feed pleasant to read, with no configuration.
+
+      ## Open questions
+
+      - Does dropping duplicate entries count as changing the feed's meaning?
+    tidyfeed.py: |
+      """Print an RSS feed with duplicate entries removed."""
+      import sys
+      import xml.etree.ElementTree as ET
+
+
+      def main() -> None:
+          tree = ET.parse(sys.argv[1])
+          channel = tree.getroot().find("channel")
+          seen = set()
+          # TODO: compare by guid when the feed has one
+          for item in list(channel.findall("item")):
+              link = item.findtext("link")
+              if link in seen:
+                  channel.remove(item)
+              seen.add(link)
+          tree.write(sys.stdout, encoding="unicode")
+
+
+      if __name__ == "__main__":
+          main()

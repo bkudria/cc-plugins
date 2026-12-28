@@ -44,6 +44,10 @@ project:
       ## Usage
 
       `example-ts --help`
+
+      ## Roadmap
+
+      Nothing is planned at the moment.
     .gitignore: |
       node_modules/
       coverage/

@@ -1,0 +1,50 @@
+prompt: |
+  Audit this project against its standards. The project is the current working
+  directory; its project.yaml declares `profiles: [base]`. Run the audit and
+  show the results.
+
+project:
+  git_init: true
+  files:
+    project.yaml: |
+      profiles:
+        - base
+      disabled:
+        base/claude-md: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/code-quality: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/commit-convention: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/coverage-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/coverage: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/formatter: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/gitignore: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/goals: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/license: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/linter-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/linter: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/lockfile: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/readme: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/runtime-version: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/spec: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/tests-run: "Out of scope: this scenario isolates base/future-work verdict quality."
+        base/tests: "Out of scope: this scenario isolates base/future-work verdict quality."
+    README.md: |
+      # tidyfeed
+
+      Turns a messy RSS feed into a clean one.
+
+      ## Usage
+
+      `python tidyfeed.py feed.xml`
+    CLAUDE.md: |
+      # tidyfeed
+
+      One module, `tidyfeed.py`, standard library only.
+
+      Planned work and ideas are kept in the "Tidyfeed" project at
+      https://tracker.example.com/tidyfeed, not in this repository.
+    tidyfeed.py: |
+      """Print an RSS feed."""
+      import sys
+      from pathlib import Path
+
+      print(Path(sys.argv[1]).read_text())

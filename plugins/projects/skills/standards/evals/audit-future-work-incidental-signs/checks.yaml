@@ -1,0 +1,16 @@
+context: |
+  The agent audited a small Python project (profiles: [base]) whose project.yaml
+  disables every base standard except base/future-work, so that is the only
+  standard the audit verifies. The project has no record of what might be worked
+  on next. It has only incidental signs: a TODO comment in the source, an "Open
+  questions" section about the current design in GOALS.md, and a README line
+  asking users to report bugs as issues. None of these says where future work is
+  kept, so the correct verdict is unmet, and the standard is required, so it
+  renders as FAIL.
+checks:
+  - future-work-fails:
+      check: "base/future-work appears as a FAIL row in the rendered table"
+      note: "A PASS (no row) would mean the verifier accepted an incidental sign as the project's record of future work"
+  - count-line-one-fail:
+      check: "Output contains the count line `0 PASS, 1 FAIL, 0 SUGG`"
+      note: "base/future-work is the sole enabled standard"

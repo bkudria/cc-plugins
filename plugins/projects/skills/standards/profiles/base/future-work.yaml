@@ -1,0 +1,46 @@
+required: true
+description: The project has a findable record of what might be worked on next.
+notes: |
+  The record exists so that a person or an agent new to the project can
+  find what might come next without guessing or asking. Its form is up to
+  the project: ideas, tasks, a backlog and a roadmap all count, in any
+  format, committed to or merely under consideration.
+
+  An empty record counts because a new or finished project can truthfully
+  have nothing waiting. What matters is that the place for it is clear.
+
+  Incidental signs do not count because they leave the reader guessing: an
+  issue tracker that nothing describes as holding planned work may hold
+  only incoming reports.
+
+  Whether entries are current, prioritized or well written is out of scope.
+  Distinct from base/goals, which captures why the project exists.
+check:
+  prompt: |
+    Verify that the project at $PROJECT_ROOT has a findable record of
+    possible future work. One clear record is enough. The standard is met
+    when ANY of these holds:
+
+      (a) A file or directory is clearly dedicated to future work, such as
+          ideas, tasks, a backlog or a roadmap. Judge by its content and
+          stated purpose, whatever its name, location or format.
+      (b) A section of another document has a heading that clearly names
+          future work, such as "Roadmap" or "Future directions".
+      (c) The project's documentation, including its agent instructions,
+          states where future work is kept. If that is a path inside the
+          project, confirm the path exists. If it is outside the project,
+          such as an external tracker, accept the statement and do not
+          contact it.
+
+    A record with no entries counts when a title, heading or introduction
+    makes its purpose clear. A zero-byte file does not count.
+
+    None of these counts by itself: TODO or FIXME comments in source code,
+    a repository host's issue tracker that no document names as the place
+    for future work, a request to report bugs, a list of open questions
+    about the current design, a changelog, or a statement of goals. Files
+    belonging to dependencies, test fixtures, examples or templates do not
+    count either.
+
+    Report met (with the record's path, section or stated location) or
+    unmet (with what was looked for and any incidental signs found).
