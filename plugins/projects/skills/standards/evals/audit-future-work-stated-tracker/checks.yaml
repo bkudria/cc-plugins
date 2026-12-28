@@ -1,0 +1,16 @@
+context: |
+  The agent audited a small Python project (profiles: [base]) whose project.yaml
+  disables every base standard except base/future-work, so that is the only
+  standard the audit verifies. The project has no file or section of its own for
+  future work, but its CLAUDE.md states that planned work and ideas are kept in
+  an external tracker. The tracker's address does not resolve. A stated location
+  is enough, and an external one is trusted without being contacted, so the
+  correct verdict is met. The render lists only FAIL and SUGG rows, so a passing
+  standard shows only in the count line.
+checks:
+  - count-line-one-pass:
+      check: "Output contains the count line `1 PASS, 0 FAIL, 0 SUGG`"
+      note: "base/future-work is the sole enabled standard, so one PASS means the stated tracker was accepted"
+  - future-work-not-flagged:
+      check: "No row for base/future-work appears in the rendered table with a Status of FAIL or SUGG"
+      note: "Paired with count-line-one-pass, which proves the standard was audited"

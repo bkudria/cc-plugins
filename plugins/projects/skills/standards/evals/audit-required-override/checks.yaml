@@ -1,8 +1,8 @@
 context: |
   The agent audited a Node CLI project (profiles: [base]) whose project.yaml adds
   `required: [base/lockfile]`. The project has package.json, README (with
-  Installation and Usage), LICENSE, .gitignore, CLAUDE.md, GOALS.md, SPEC.md,
-  vitest.config.ts (coverage threshold set), and a tests/ directory — but NO
+  Installation and Usage), LICENSE, .gitignore, CLAUDE.md, GOALS.md, IDEAS.md,
+  SPEC.md, vitest.config.ts (coverage threshold set), and a tests/ directory — but NO
   committed lockfile. base/lockfile is intrinsically a suggested standard
   (required: false); the project's required: override upgrades it to FAIL.
 checks:

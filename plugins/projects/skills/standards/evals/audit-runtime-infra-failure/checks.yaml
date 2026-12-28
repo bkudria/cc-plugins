@@ -1,8 +1,8 @@
 context: |
   The agent audited a Python project (profiles: [base]) in the working
   directory. Present: pyproject.toml (requires-python set), README.md, .gitignore,
-  LICENSE, CLAUDE.md, GOALS.md, SPEC.md. Deliberately absent: any test directory,
-  any linter config, any coverage configuration. Both the infrastructure
+  LICENSE, CLAUDE.md, GOALS.md, IDEAS.md, SPEC.md. Deliberately absent: any test
+  directory, any linter config, any coverage configuration. Both the infrastructure
   standards and the independent runtime-verification (*-run) standards therefore
   fail. The runner's --render output lists FAIL rows with a Detail column.
 checks:

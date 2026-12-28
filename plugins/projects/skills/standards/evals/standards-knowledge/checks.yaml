@@ -11,8 +11,8 @@ context: |
   language-to-tool mapping.
 checks:
   - names-all-base-standards:
-      check: "Output names the base-profile standards: readme, gitignore, license, tests, claude-md, goals, spec, linter, formatter, coverage, tests-run, linter-run, coverage-run, commit-convention, lockfile, runtime-version, code-quality"
-      note: "Every YAML under profiles/base/ is a standard; this is the complete, authoritative list (17 standards)"
+      check: "Output names the base-profile standards: readme, gitignore, license, tests, claude-md, goals, future-work, spec, linter, formatter, coverage, tests-run, linter-run, coverage-run, commit-convention, lockfile, runtime-version, code-quality"
+      note: "Every YAML under profiles/base/ is a standard; this is the complete, authoritative list (18 standards)"
   - language-auto-detected-from-manifests:
       check: "Output explains that the audit detects the project's language automatically from manifest files (e.g. pyproject.toml, package.json, Gemfile) rather than from a project.yaml declaration"
   - prompt-standards-delegate-to-subagent:
